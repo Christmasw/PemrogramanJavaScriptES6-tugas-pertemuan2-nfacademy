@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pegawai</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 750px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #2e7d32;
+            color: white;
+        }
+
+        thead th {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        tbody, tfoot {
+            border: 1px solid black;
+        }
+
+        tbody td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            border: 1px solid black;
+        }
+
+        tfoot {
+            background: #f1f1f1;
+            font-weight: bold;
+        }
+
+        tfoot td {
+            padding: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Data Pegawai</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Pegawai</th>
+                    <th>Umur</th>
+                    <th>Jabatan</th>
+                    <th>Status</th>
+                    <th>Gaji Pokok</th>
+                    <th>Tunjangan Jabatan</th>
+                    <th>BPJS</th>
+                    <th>Tunjangan Keluarga</th>
+                </tr>
+            </thead>
+            <tbody id="dataPegawai"></tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="7">Total Gaji</td>
+                    <td id="totalGaji"></td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+
+    <script>
+        let nama = "Welly";
+        let umur = 25;
+        let jabatan = "Manajer";
+        let status = "Menikah";
+
+        let gapok;
+
+        if (jabatan === "Manajer") {
+            gapok = 15000000;
+        }
+        else if (jabatan === "Asisten Manajer") {
+            gapok = 10000000;
+        }
+        else {
+            gapok = 5000000;
+        }
+
+        let tunjanganJabatan = 0.15 * gapok;
+
+        let bpjs = 0.10 * gapok;
+
+        let tunjanganKeluarga = (status === "Menikah") ? 0.20 * gapok : 0;
+
+        let totalGaji = gapok + tunjanganJabatan + bpjs + tunjanganKeluarga;
+
+        let tabel = `
+            <tr>
+            <td>${nama}</td>
+            <td>${umur}</td>
+            <td>${jabatan}</td>
+            <td>${status}</td>
+            <td>Rp ${gapok.toLocaleString()}</td>
+            <td>Rp ${tunjanganJabatan.toLocaleString()}</td>
+            <td>Rp ${bpjs.toLocaleString()}</td>
+            <td>Rp ${tunjanganKeluarga.toLocaleString()}</td>
+            </tr>
+        `;
+
+        document.getElementById("dataPegawai").innerHTML = tabel;
+
+        document.getElementById("totalGaji").innerHTML = "Rp " + totalGaji.toLocaleString();
+
+    </script>
+
+</body>
+</html>
